@@ -1,0 +1,196 @@
+/* --- VARIABLES DE COLORES (Para cambiar fácil) --- */
+:root {
+  --primary-color: #6366f1; /* Violeta moderno */
+  --primary-hover: #4f46e5;
+  --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 100%);
+  --card-bg: #ffffff;
+  --text-dark: #1f2937;
+  --text-gray: #6b7280;
+  --danger: #ef4444;
+  --success: #10b981;
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-gradient);
+  
+  /* Esto hace la magia del centrado perfecto: */
+  min-height: 100vh;      /* Ocupa toda la altura de la pantalla */
+  display: flex;          /* Activa modo flexible */
+  justify-content: center;/* Centra horizontalmente */
+  align-items: center;    /* Centra verticalmente */
+}
+
+.app-container {
+  width: 100%;            /* Usa todo el ancho disponible... */
+  max-width: 500px;       /* ...pero detente en 500px (más compacto y elegante) */
+  margin: 0;              /* Quitamos márgenes manuales */
+  padding: 20px;          /* Espacio interior */
+  
+  /* Opcional: Si la lista es gigante, que haga scroll la página suavemente */
+  max-height: 90vh;       
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-dark);
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  letter-spacing: -1px;
+}
+
+/* --- FORMULARIO --- */
+.task-form {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 2rem;
+  transition: transform 0.2s ease;
+}
+
+.task-form:focus-within {
+  transform: translateY(-2px); /* Efecto al escribir */
+}
+
+.task-form input {
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  background-color: #f9fafb;
+}
+
+.task-form input:focus {
+  border-color: var(--primary-color);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.add-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 5px;
+}
+
+.add-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* --- LISTA DE TAREAS --- */
+/* Permitir scroll dentro de la lista si hay muchas tareas */
+.task-list {
+  overflow-y: auto;       /* Scroll vertical automático */
+  padding-right: 5px;     /* Espacio para no tapar la barra */
+  max-height: 60vh;       /* Altura máxima de la lista */
+}
+
+/* Personalizar la barra de scroll para que se vea moderna (Chrome/Edge) */
+.task-list::-webkit-scrollbar {
+  width: 8px;
+}
+.task-list::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 4px;
+}
+
+.task-card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 6px solid var(--primary-color);
+}
+
+.task-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.card-content h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+
+.card-content p {
+  margin: 0;
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+/* --- BOTONES DE ACCIÓN --- */
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+button.check-btn, button.delete-btn {
+  background: #f3f4f6;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%; /* Botones redondos */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button.check-btn:hover {
+  background-color: #d1fae5;
+  transform: scale(1.1);
+}
+
+button.delete-btn:hover {
+  background-color: #fee2e2;
+  color: var(--danger);
+  transform: scale(1.1) rotate(10deg);
+}
+
+/* --- ESTADOS COMPLETADOS --- */
+.task-card.completed {
+  background-color: #f9fafb;
+  border-left-color: var(--success);
+  opacity: 0.7;
+}
+
+.task-card.completed h3 {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/* Mensaje vacío */
+.empty-message {
+  text-align: center;
+  color: var(--text-gray);
+  margin-top: 40px;
+  font-size: 1.1rem;
+}
